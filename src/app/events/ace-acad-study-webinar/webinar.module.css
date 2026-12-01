@@ -65,7 +65,7 @@
     background-image: repeating-linear-gradient(120deg, transparent 0 31px, #ffffff08 31px 32px);
 }
 .ticketDate > span { display: block; color: var(--event-muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.ticketDate time { display: flex; align-items: center; gap: 12px; font: 800 clamp(3.5rem, 7vw, 6.4rem)/1 var(--font-heading); color: var(--event-accent); }
+.ticketDate time { display: flex; align-items: center; gap: 12px; font-size: clamp(3.5rem, 7vw, 6.4rem); font-weight: 800; line-height: 1; color: var(--event-accent); }
 .ticketDate time span { font-size: clamp(1rem, 2vw, 1.5rem); line-height: 1.2; color: #fff; }
 .ticketDetails { padding: 20px 24px; display: grid; gap: 10px; }
 .ticketDetails :is(p, a) { display: flex; gap: 10px; align-items: center; font-size: .95rem; }
