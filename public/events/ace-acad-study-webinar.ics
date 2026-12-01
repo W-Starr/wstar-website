@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WSTAR//Ace-Acad Webinar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ace-acad-study-webinar-20261212@wstartech.ng
+DTSTAMP:20261201T000000Z
+DTSTART:20261212T150000Z
+DTEND:20261212T163000Z
+SUMMARY:How ABU's Best Students Study
+LOCATION:Google Meet (see registration confirmation)
+URL:https://www.wstartech.ng/events/ace-acad-study-webinar
+DESCRIPTION:Free Ace-Acad webinar. Register at
+  https://forms.gle/JfS6jkhmsj4uuAVJ6
+END:VEVENT
+END:VCALENDAR
