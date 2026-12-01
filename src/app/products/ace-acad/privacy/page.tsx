@@ -8,13 +8,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
     return (
-        <main className={`section ${styles.privacyPage}`}>
+        <article className={`section ${styles.privacyPage}`}>
             <div className={`container ${styles.contentContainer}`}>
                 <h1>Privacy Policy for Ace Acad</h1>
                 <p><strong>Effective Date:</strong> August 17, 2026</p>
-                <p><strong>Last Updated:</strong> October 1, 2026</p>
-                <p><strong>Version:</strong> 1.1.0</p>
+                <p><strong>Last Updated:</strong> October 3, 2026</p>
+                <p><strong>Version:</strong> 1.2.0</p>
 
+                <div className={styles.changeNote}>
+                    <strong>What changed in 1.2.0:</strong> Push notifications about new notes, study guides and announcements in your courses (a notification ID for your phone, via Firebase Cloud Messaging; turn them off under More → New in my courses). The starting check&apos;s result and quizzes you fail in a row, used to set your study plan and send you back to the basics. Your own explanations of why a right answer is right, kept with your mistakes. See §4.1, §4.2, §5, §6 and §8.
+                </div>
                 <div className={styles.changeNote}>
                     <strong>What changed in 1.1.0:</strong> CBT tests, assignments, timetable reminders, the
                     AI tutor, games leaderboards, content reporting and lecturer practice sets. New data:
@@ -77,6 +80,7 @@ export default function PrivacyPolicyPage() {
                 <p>When creating an account, completing your student profile, or interacting with our app, we collect:</p>
                 <ul>
                     <li><strong>Full Name:</strong> To personalize your student dashboard, greetings, and study records.</li>
+                    <li><strong>Profile Picture and Nickname (optional):</strong> A photo you choose or take and a nickname you set. The photo is shrunk on your phone and stored in our cloud storage; your picture and nickname are shown to you in the app and may be shown to other students next to your score on game leaderboards. Remove or change them any time (More → tap your profile); both are deleted with your account.</li>
                     <li><strong>Email Address:</strong> Used as your unique account identifier, for authentication, password recovery, and essential service notices.</li>
                     <li><strong>Password:</strong> Stored in cryptographically salted and hashed form via Google Firebase Authentication. We never have access to your plain-text password.</li>
                     <li>
@@ -97,6 +101,7 @@ export default function PrivacyPolicyPage() {
                     <li><strong>Mock Exam Answers and Simulated Results:</strong> Your mock answers (typed, photographed or drawn) are sent to our AI providers to be marked against the marking guide. Your marks, typed answers and the AI&apos;s comments are kept in your account for review; the photos stay on your phone. For the simulated result we keep the CA you expect, your course units and, if you give it, your CGPA so far.</li>
                     <li><strong>Questions to the AI Tutor:</strong> The questions you type, sent with extracts of your course&apos;s study guide to our AI provider to write an answer. The conversation is stored only on your phone; we keep a daily count of questions per account to enforce fair-use limits.</li>
                     <li><strong>Content Reports:</strong> What you report about a material, question, topic or flashcard, and why.</li>
+                    <li><strong>Your Own Explanations:</strong> When you get a quiz question wrong you may write, in your own words, why the right answer is right; it is kept with that mistake in your account so you see it when the question comes back. Your explanations of worked-example steps stay on your phone, unless you ask Ace to check them — then they are sent to our AI provider like a tutor question.</li>
                     <li><strong>Feedback &amp; Inquiries:</strong> Feedback and complaints sent in the app are also emailed (via Gmail) to the Ace-Acad team at <code>wstar5552@gmail.com</code> with your name, email, class, app version and any screenshot you add, so we can reply. When you submit bug reports, feature requests, or support messages via our in-app &quot;Send Feedback&quot; feature or email, we collect your message content, feedback category, and associated user ID.</li>
                 </ul>
 
@@ -105,13 +110,15 @@ export default function PrivacyPolicyPage() {
                 <ul>
                     <li><strong>Course Enrollments &amp; Study Progress:</strong> The courses you add to your dashboard, topics marked complete, modules completed, and your last active study timestamp.</li>
                     <li><strong>Daily Study Activity:</strong> Date-level indicators recording whether a study session occurred on a given day (to power your 7-day study rhythm view).</li>
-                    <li><strong>Quiz Performance Data:</strong> Quiz scores, topic completion records, and question response accuracy.</li>
+
+                    <li><strong>Quiz Performance Data:</strong> Quiz scores, topic completion records, and question response accuracy; how many times in a row you have failed a topic&apos;s quiz and whether you have gone back over its basics since; and your starting-check result for a course (score, level, and the topics you answered correctly), used to set your targets and pace.</li>
                     <li><strong>Diagnostic &amp; Telemetry Data (Firebase Analytics):</strong> Screen view events, session start/end timestamps, app login/signup method (email vs. Google), and anonymous device metadata (operating system version, device model).</li>
                     <li><strong>Account Timestamps:</strong> Account creation timestamp (<code>createdAt</code>) and last active timestamp (<code>lastSeen</code>).</li>
                     <li><strong>CBT Tests:</strong> Your answers, start/submit times, the number of times you left the app during a test, and a random identifier for your app installation (so a test continues only on the phone it started on). Results are marked on our server and shown to your lecturer.</li>
                     <li><strong>Location Checks (location-locked tests only):</strong> When a lecturer requires you to be at the test venue, the app reads your location once when you start the test and compares it with the venue on your phone. Your location is not stored or sent to us. No location is read at any other time.</li>
                     <li><strong>Games:</strong> Your score per game; your first name and best score appear on that course&apos;s weekly leaderboard, visible to other students.</li>
                     <li><strong>Timetable &amp; Reminders:</strong> Your class timetable and classes you add; reminders are scheduled on your phone.</li>
+                    <li><strong>Push Notifications:</strong> A notification ID (token) for your phone from Firebase Cloud Messaging, and which courses and class it is subscribed to, so we can tell you about new materials, study content and announcements there. It is deleted when you sign out or turn these notifications off (More → New in my courses), and holds nothing about you beyond the courses and class.</li>
                 </ul>
 
                 <h3>4.3 What We DO NOT Collect</h3>
@@ -171,6 +178,16 @@ export default function PrivacyPolicyPage() {
                                 <td><strong>Performance of a Contract</strong> (Sec 25(1)(b)) — features you choose to use.</td>
                             </tr>
                             <tr>
+                                <td>Notifications about new content in your courses</td>
+                                <td>Notification ID, your courses and class</td>
+                                <td><strong>Consent</strong> (Sec 25(1)(a)) — Android asks your permission; turn it off any time in the app or in Android settings.</td>
+                            </tr>
+                            <tr>
+                                <td>Study plan &amp; back-to-the-basics prompts</td>
+                                <td>Starting-check result, quizzes failed in a row</td>
+                                <td><strong>Performance of a Contract</strong> (Sec 25(1)(b)) — features you choose to use.</td>
+                            </tr>
+                            <tr>
                                 <td>User feedback handling &amp; bug resolution</td>
                                 <td>Feedback subject, description, user ID</td>
                                 <td><strong>Consent / Legitimate Interests</strong> (Sec 25(1)(a)/(f)) — Customer support.</td>
@@ -189,7 +206,7 @@ export default function PrivacyPolicyPage() {
                 <ul>
                     <li><strong>Downloaded Course PDFs:</strong> When you tap &quot;Download Course&quot; or &quot;Download Material&quot;, PDF files are downloaded from cloud storage and saved exclusively in the app&apos;s sandboxed, private documents directory (<code>/data/data/com.example.aceAcadMobile/app_flutter/courses/</code>).</li>
                     <li><strong>Local Database (Drift SQLite):</strong> The app maintains a local SQLite database (<code>db.sqlite</code>) tracking which course materials have been downloaded for offline access.</li>
-                    <li><strong>Preferences (SharedPreferences):</strong> Your chosen theme mode (Light, Dark, System) and cached course catalog listings are stored locally for fast startup.</li>
+                    <li><strong>Preferences (SharedPreferences):</strong> Your chosen theme mode (Light, Dark, System) and cached course catalog listings are stored locally for fast startup, along with your reminder and notification settings and your explanations of worked-example steps.</li>
                     <li><strong>Data Wipe:</strong> You can delete all local downloaded materials at any time via the in-app Download Manager or by clearing app storage in your Android system settings.</li>
                 </ul>
 
@@ -252,6 +269,12 @@ export default function PrivacyPolicyPage() {
                                 <td>Google Cloud (europe-west1)</td>
                             </tr>
                             <tr>
+                                <td><strong>Firebase Cloud Messaging</strong></td>
+                                <td>Google LLC</td>
+                                <td>Push notifications about new content, sent to your phone&apos;s notification ID</td>
+                                <td>Global (Google Cloud DPA)</td>
+                            </tr>
+                            <tr>
                                 <td><strong>Gemini API</strong></td>
                                 <td>Google LLC</td>
                                 <td>AI tutor answers; reading timetables and test papers</td>
@@ -270,8 +293,7 @@ export default function PrivacyPolicyPage() {
                     Within Ace Acad, <strong>lecturers and Ace-Reps</strong> see results of tests they set and
                     submissions to assignments they set; <strong>Ace-Acad administrators</strong> can see
                     account profile details (name, email, class, level, department, registration number) to
-                    run the service and support students. Other students see only your first name and score
-                    on game leaderboards.
+                    run the service and support students. Other students see only your first name (or nickname), profile picture if you set one, and score on game leaderboards.
                 </p>
                 <p>
                     All technical processors are bound by written Data Processing Addenda complying with
@@ -383,6 +405,6 @@ export default function PrivacyPolicyPage() {
                     Website: <a href="https://www.wstartech.ng">wstartech.ng</a>
                 </p>
             </div>
-        </main>
+        </article>
     );
 }

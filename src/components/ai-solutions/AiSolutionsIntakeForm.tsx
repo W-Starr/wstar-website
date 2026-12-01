@@ -368,10 +368,7 @@ export default function AiSolutionsIntakeForm() {
         <div className={styles.guaranteeBox}>
           <h4 className={styles.guaranteeTitle}>The Sandbox Protocol</h4>
           <p className={styles.guaranteeText}>
-            We do not pitch slideware or ask for open-ended exploratory calls.
-            Within 24 business hours, our Mechatronics engineering team models
-            your exact component constraints, spins up an isolated sandbox, and
-            records an asynchronous 90-second Loom demonstration of your resolution.
+            Tell us which steps slow your team down and what a successful outcome looks like. We’ll review the workflow, discuss the inputs and approval steps, and identify what a sandbox could demonstrate.
           </p>
 
           <div className={styles.trustList}>

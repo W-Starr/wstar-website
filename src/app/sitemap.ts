@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { events } from "@/lib/events";
 
 const BASE_URL = "https://wstartech.ng";
 
@@ -11,6 +12,7 @@ const staticRoutes = [
     { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/investors", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/publications", priority: 0.6, changeFrequency: "weekly" as const },
+    ...Object.keys(events).map((slug) => ({ path: "/events/" + slug, priority: 0.7, changeFrequency: "weekly" as const })),
     { path: "/contact", priority: 0.5, changeFrequency: "yearly" as const },
     { path: "/ai-solutions/privacy", priority: 0.3, changeFrequency: "yearly" as const },
     { path: "/ai-solutions/terms", priority: 0.3, changeFrequency: "yearly" as const },

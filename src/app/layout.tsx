@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { companyInfo } from "@/lib/siteConfig";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import MarketingShell from "@/components/MarketingShell";
@@ -19,20 +20,21 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wstartech.ng"),
-  title: "WSTAR — Enterprise AI, EdTech, AgriTech & CareerTech Engineering",
+  title: "WSTAR Technologies — Applied AI Systems",
   description:
-    "WSTAR Technologies engineers deterministic AI Solutions for industrial B2B workflows, alongside Ace-Acad (EdTech), PlantIQ (AgriTech), and Ace-Opportunity (CareerTech) — built in Nigeria, engineered to global standards.",
+    "WSTAR Technologies builds applied AI for industrial workflows, higher education, career development, and agriculture.",
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "WSTAR TECHNOLOGIES LTD",
+  name: companyInfo.legalName,
+  legalName: companyInfo.legalName,
   alternateName: "WSTAR",
   url: "https://wstartech.ng",
   logo: "https://wstartech.ng/images/wstar-logo-light.png",
   description:
-    "WSTAR Technologies engineers deterministic AI Solutions for industrial B2B workflows, alongside Ace-Acad (EdTech), PlantIQ (AgriTech), and Ace-Opportunity (CareerTech).",
+    "WSTAR Technologies builds applied AI for industrial workflows, higher education, career development, and agriculture.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Zaria",
