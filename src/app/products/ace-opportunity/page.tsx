@@ -31,7 +31,7 @@ export default function AceOpportunityPage() {
                                 <span className={styles.previewDot} />
                                 <span className={styles.previewDot} />
                                 <span className={styles.previewDot} />
-                                <span className={styles.previewUrl}>ace-opportunity.onrender.com</span>
+                                <span className={styles.previewUrl}>aceopp.wstartech.ng</span>
                             </div>
                             <div className={styles.previewBody}>
                                 <span className={styles.previewTag}>AI Career Strategist</span>
@@ -48,9 +48,10 @@ export default function AceOpportunityPage() {
                     </div>
                 }
             >
-                <CTAButton href="https://ace-opportunity.onrender.com" variant="primary" size="large" external>
+                <CTAButton href="https://aceopp.wstartech.ng" variant="primary" size="large" external>
                     Join the Beta
                 </CTAButton>
+                <CTAButton href="/events/opportunity-nexus" variant="secondary">Opportunity Nexus webinar</CTAButton>
                 <CTAButton href="#features" variant="secondary" size="large">
                     See How It Works
                 </CTAButton>
@@ -148,7 +149,7 @@ export default function AceOpportunityPage() {
                             on feedback from real students and job seekers using it right now.
                             Join the beta and help shape what we build next. Free during beta.
                         </p>
-                        <CTAButton href="https://ace-opportunity.onrender.com" variant="primary" size="large" external>
+                        <CTAButton href="https://aceopp.wstartech.ng" variant="primary" size="large" external>
                             Join the Beta
                         </CTAButton>
                     </div>

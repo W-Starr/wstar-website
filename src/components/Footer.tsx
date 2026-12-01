@@ -47,6 +47,7 @@ const Footer = () => {
                     <h4>Company</h4>
                     <Link href="/about" className={styles.footerLink}>About Us</Link>
                     <Link href="/investors" className={styles.footerLink}>Investors</Link>
+                    <Link href="/#products" className={styles.footerLink}>Product portfolio</Link>
                     <Link href="/publications" className={styles.footerLink}>Publications</Link>
                     <Link href="/contact" className={styles.footerLink}>Contact</Link>
                 </div>
@@ -62,6 +63,8 @@ const Footer = () => {
                     <h4>Applied AI Products</h4>
                     <Link href="/products/ace-acad" className={styles.footerLink}>Ace-Acad (EdTech)</Link>
                     <Link href="/products/ace-opportunity" className={styles.footerLink}>Ace-Opportunity (Careers)</Link>
+                    <Link href="/events/ace-acad-study-webinar" className={styles.footerLink}>Ace-Acad webinar</Link>
+                    <Link href="/events/opportunity-nexus" className={styles.footerLink}>Opportunity Nexus</Link>
                     <Link href="/products/plantiq" className={styles.footerLink}>PlantIQ (AgriTech)</Link>
                 </div>
 

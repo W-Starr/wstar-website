@@ -212,9 +212,7 @@ export default function AiSolutionsPage() {
           <div className="section-header">
             <h2>The &quot;Show, Don&apos;t Tell&quot; Prototype Gallery</h2>
             <p>
-              Visual proof over abstract claims. Explore 90-second interactive
-              simulations of our sandbox environments autonomously resolving complex
-              industrial workflows.
+              Watch the procurement sandbox recording or explore illustrative workflows for technical support and parts substitution.
             </p>
           </div>
 

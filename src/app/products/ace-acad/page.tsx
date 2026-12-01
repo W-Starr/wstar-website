@@ -48,7 +48,10 @@ export default function AceAcadPage() {
                     </div>
                 }
             >
-                <CTAButton href="#early-access" variant="primary" size="large">
+                <CTAButton href="https://aceacad.wstartech.ng" external variant="primary" size="large">Open Ace-Acad on the web</CTAButton>
+                <CTAButton href="https://play.google.com/store/apps/details?id=com.aceacad.mobile" external variant="secondary" size="large">Get it on Google Play</CTAButton>
+                <CTAButton href="/events/ace-acad-study-webinar" variant="secondary">December webinar</CTAButton>
+                <CTAButton href="#early-access" variant="secondary" size="large">
                     Join the Beta Waitlist
                 </CTAButton>
             </HeroSection>

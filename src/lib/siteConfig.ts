@@ -5,7 +5,7 @@ export interface SocialLinks {
 }
 
 export const companyInfo = {
-    legalName: "WSTAR TECHNOLOGIES LTD",
+    legalName: "WSTAR TECHNOLOGIES",
     registrationNumber: "RC 9068117",
 };
 

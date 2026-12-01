@@ -60,6 +60,17 @@ export default function AboutPage() {
                 </div>
             </section>
 
+            <section className="section section--dark" aria-labelledby="company-milestones">
+                <div className="container">
+                    <div className="section-header">
+                        <h2 id="company-milestones">Company milestones</h2>
+                        <p>WSTAR TECHNOLOGIES was registered in Nigeria on 12 December 2025 (RC 9068117). Ace-Acad launched on Google Play in August 2026 and is now also available on the web.</p>
+                        <p>Our portfolio includes Ace-Opportunity for career discovery and application preparation, the PlantIQ prototype, and WSTAR AI Solutions for industrial teams.</p>
+                        <CTAButton href="/publications" variant="secondary">Browse company announcements</CTAButton>
+                    </div>
+                </div>
+            </section>
+
             {/* ===== Core Values ===== */}
             <section className="section section--light">
                 <div className="container">

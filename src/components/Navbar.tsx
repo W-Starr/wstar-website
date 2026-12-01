@@ -27,16 +27,20 @@ const Navbar = () => {
                     <Image src="/images/wstar-logo-light.png" alt="WSTAR Logo" width={110} height={32} style={{ objectFit: 'contain' }} />
                 </Link>
 
-                <div
+                <button
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded={isOpen}
+                    aria-controls="site-navigation"
                     className={`${styles.hamburger} ${isOpen ? styles.open : ""}`}
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <span />
                     <span />
                     <span />
-                </div>
+                </button>
 
-                <div className={`${styles.navLinks} ${isOpen ? styles.open : ""}`}>
+                <div id="site-navigation" className={`${styles.navLinks} ${isOpen ? styles.open : ""}`}>
                     <Link href="/" className={styles.navLink} onClick={closeMenu}>
                         Home
                     </Link>
@@ -47,9 +51,9 @@ const Navbar = () => {
                         Enterprise AI
                     </Link>
                     <div className={styles.navDropdown}>
-                        <span className={`${styles.navLink} ${styles.dropdownTrigger}`}>
+                        <Link href="/#products" className={`${styles.navLink} ${styles.dropdownTrigger}`} onClick={closeMenu}>
                             Applied AI Products <ChevronDown size={14} className={styles.dropdownArrow} />
-                        </span>
+                        </Link>
                         <div className={styles.dropdownMenu}>
                             <Link
                                 href="/products/ace-acad"
