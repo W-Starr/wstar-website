@@ -10,6 +10,7 @@ const staticRoutes = [
     { path: "/products/ace-opportunity", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/investors", priority: 0.6, changeFrequency: "monthly" as const },
+    { path: "/events/ace-acad-study-webinar", priority: 0.7, changeFrequency: "weekly" as const },
     { path: "/publications", priority: 0.6, changeFrequency: "weekly" as const },
     { path: "/contact", priority: 0.5, changeFrequency: "yearly" as const },
     { path: "/ai-solutions/privacy", priority: 0.3, changeFrequency: "yearly" as const },

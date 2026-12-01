@@ -51,6 +51,7 @@ export default function AceAcadPage() {
                 <CTAButton href="#early-access" variant="primary" size="large">
                     Join the Beta Waitlist
                 </CTAButton>
+                <CTAButton href="/events/ace-acad-study-webinar" variant="secondary">December 12 webinar</CTAButton>
             </HeroSection>
 
             {/* ===== Problem vs Solution ===== */}
