@@ -77,6 +77,7 @@ export default function AceAcadWebinarPage() {
                     <p className={styles.eyebrow}>Ace-Acad Academic Excellence Webinar</p>
                     <h1 id="webinar-title">How ABU’s Best <em>Students Study.</em></h1>
                     <p className={styles.lead}>Four speakers from Ahmadu Bello University share how they plan their weeks, practise for exams and stay consistent when coursework piles up.</p>
+                    <p>Organised by Ace-Acad. Official media partners: <strong>ABUInsight</strong> and <strong>ABU Kings &amp; Queens TV</strong>.</p>
                     <div className={styles.actions}>
                         <RegisterLink />
                         <a className={styles.secondary} href="#speakers">Meet the speakers <ArrowDown size={17} aria-hidden /></a>
