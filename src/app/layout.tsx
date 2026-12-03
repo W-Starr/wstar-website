@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
+import { socialLinks } from "@/lib/siteConfig";
 import MarketingShell from "@/components/MarketingShell";
 
 const inter = Inter({
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://wstartech.ng"),
   title: "WSTAR — Enterprise AI, EdTech, AgriTech & CareerTech Engineering",
   description:
-    "WSTAR Technologies engineers deterministic AI Solutions for industrial B2B workflows, alongside Ace-Acad (EdTech), PlantIQ (AgriTech), and Ace-Opportunity (CareerTech) — built in Nigeria, engineered to global standards.",
+    "Explore WSTAR’s AI document review pilots, student study and career apps, and PlantIQ hardware design in Zaria, Nigeria.",
 };
 
 const organizationJsonLd = {
@@ -32,18 +33,14 @@ const organizationJsonLd = {
   url: "https://wstartech.ng",
   logo: "https://wstartech.ng/images/wstar-logo-light.png",
   description:
-    "WSTAR Technologies engineers deterministic AI Solutions for industrial B2B workflows, alongside Ace-Acad (EdTech), PlantIQ (AgriTech), and Ace-Opportunity (CareerTech).",
+    "WSTAR builds AI workflow tools, study and career software, and connected hardware in Zaria, Nigeria.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Zaria",
     addressRegion: "Kaduna State",
     addressCountry: "NG",
   },
-  sameAs: [
-    "https://www.linkedin.com/company/wstartech",
-    "https://www.facebook.com/share/1bxic7RcTT/",
-    "https://www.instagram.com/wstar_1",
-  ],
+  sameAs: Object.values(socialLinks.wstar),
 };
 
 export default function RootLayout({

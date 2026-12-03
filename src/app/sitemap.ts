@@ -5,6 +5,7 @@ const BASE_URL = "https://wstartech.ng";
 const staticRoutes = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/ai-solutions", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/ai-solutions/document-review", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/products/ace-acad", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/products/plantiq", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/products/ace-opportunity", priority: 0.8, changeFrequency: "weekly" as const },

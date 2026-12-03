@@ -27,16 +27,16 @@ const Navbar = () => {
                     <Image src="/images/wstar-logo-light.png" alt="WSTAR Logo" width={110} height={32} style={{ objectFit: 'contain' }} />
                 </Link>
 
-                <div
+                <button type="button" aria-label={isOpen ? "Close menu" : "Open menu"} aria-controls="site-navigation" aria-expanded={isOpen}
                     className={`${styles.hamburger} ${isOpen ? styles.open : ""}`}
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     <span />
                     <span />
                     <span />
-                </div>
+                </button>
 
-                <div className={`${styles.navLinks} ${isOpen ? styles.open : ""}`}>
+                <div id="site-navigation" className={`${styles.navLinks} ${isOpen ? styles.open : ""}`}>
                     <Link href="/" className={styles.navLink} onClick={closeMenu}>
                         Home
                     </Link>
@@ -47,9 +47,9 @@ const Navbar = () => {
                         Enterprise AI
                     </Link>
                     <div className={styles.navDropdown}>
-                        <span className={`${styles.navLink} ${styles.dropdownTrigger}`}>
-                            Applied AI Products <ChevronDown size={14} className={styles.dropdownArrow} />
-                        </span>
+                        <Link href="/#ecosystem" onClick={closeMenu} className={`${styles.navLink} ${styles.dropdownTrigger}`}>
+                            Products <ChevronDown size={14} className={styles.dropdownArrow} />
+                        </Link>
                         <div className={styles.dropdownMenu}>
                             <Link
                                 href="/products/ace-acad"
@@ -86,13 +86,13 @@ const Navbar = () => {
                         className={styles.navLink}
                         onClick={closeMenu}
                     >
-                        Publications
+                        Newsroom
                     </Link>
                     <Link href="/contact" className={styles.navLink} onClick={closeMenu}>
                         Contact
                     </Link>
                     <Link href="/ai-solutions#intake-form" className={styles.navCta} onClick={closeMenu}>
-                        Request Sandbox
+                        Discuss a pilot
                     </Link>
                 </div>
             </div>

@@ -135,6 +135,7 @@ const ContactForm = ({ showContext = true, light = false, formType = "contact" }
                         <option value="" disabled>
                             Select an option
                         </option>
+                        <option value="enterprise">Enterprise workflow or procurement pilot</option>
                         <option value="investor">Investor</option>
                         <option value="institution">Institution / NGO</option>
                         <option value="professional">Professional / Collaborator</option>

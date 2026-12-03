@@ -12,8 +12,8 @@ export const companyInfo = {
 export const socialLinks: Record<"wstar" | "aceAcad" | "plantiq", SocialLinks> = {
     wstar: {
         linkedin: "https://www.linkedin.com/company/wstartech",
-        facebook: "https://www.facebook.com/share/1bxic7RcTT/",
-        instagram: "https://www.instagram.com/wstar_1",
+        facebook: "https://www.facebook.com/61592403164987/",
+        instagram: "https://www.instagram.com/wstar_tech/",
     },
     aceAcad: {
         linkedin: "https://www.linkedin.com/showcase/ace-acad",
@@ -28,6 +28,12 @@ export const socialLinks: Record<"wstar" | "aceAcad" | "plantiq", SocialLinks> =
 };
 
 export const contactEmails = {
-    general: "wstar5552@gmail.com",
-    aiSolutions: "solutions@wstartech.ng",
+    general: "ibrahima@wstartech.ng",
+    aiSolutions: "ibrahima@wstartech.ng",
+};
+
+export const productLinks = {
+    aceAcadPlay: "https://play.google.com/store/apps/details?id=com.aceacad.mobile&pcampaignid=web_share",
+    aceAcadWeb: "https://aceacad.wstartech.ng",
+    aceOpportunity: "https://aceopp.wstartech.ng",
 };
