@@ -3,7 +3,7 @@ import Link from "next/link";
 import PlantStudio from "@/components/product/PlantStudio";
 import s from "../../editorial.module.css";
 
-export const metadata: Metadata = { title:"PlantIQ | WSTAR engineering projects", description:"Explore the PlantIQ Pot, Core and Expander in 3D. WSTAR is designing a soil-responsive watering system for container gardens." };
+export const metadata: Metadata = { title:"PlantIQ | WSTAR engineering projects", description:"Explore the PlantIQ Pot, Core and Expander in exterior illustrations. WSTAR is designing a soil-responsive watering system for container gardens." };
 
 export default function PlantIQPage() {
   return <article className={s.page}>
