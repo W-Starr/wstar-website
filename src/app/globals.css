@@ -135,6 +135,11 @@ button:active, a.btn:active, [role="button"]:active {
   line-height: 1.6;
   color: var(--white);
   background-color: var(--deep-navy);
+  background-image:
+    radial-gradient(ellipse 50vw 32rem at 82% 16rem, rgb(25 108 164 / .16), transparent),
+    url("/images/wstar-starfield.webp");
+  background-size: auto, 850px auto;
+  background-repeat: no-repeat, repeat;
 }
 
 .marketing-shell a {
@@ -204,7 +209,7 @@ button:active, a.btn:active, [role="button"]:active {
 }
 
 .section--dark {
-  background-color: var(--deep-navy);
+  background-color: rgb(10 13 23 / .46);
 }
 
 .section-header {
@@ -231,4 +236,8 @@ button:active, a.btn:active, [role="button"]:active {
   .section-header {
     margin-bottom: 36px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.marketing-shell) { scroll-behavior: auto; }
 }
