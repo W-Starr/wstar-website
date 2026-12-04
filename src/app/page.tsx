@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import GalaxyScene from "@/components/galaxy/GalaxyScene";
 import { productLinks } from "@/lib/siteConfig";
 import s from "./editorial.module.css";
 
 export default function HomePage() {
   return (
     <div className={s.page}>
-      <section className={s.hero}>
+      <section className={`${s.hero} ${s.homeHero}`}>
         <div>
           <p className={s.eyebrow}>WSTAR Technologies · Zaria, Nigeria</p>
           <h1>Software for the work between documents.</h1>
@@ -16,13 +17,18 @@ export default function HomePage() {
             <a className={s.link} href="#ecosystem">Meet our products</a>
           </div>
         </div>
-        <aside className={s.sheet}>
+        <GalaxyScene />
+      </section>
+      <section className={s.section} aria-label="Document review example">
+        <div>
           <p className={s.eyebrow}>From the document review example</p>
           <h2>One finish changed. Two rooms affected.</h2>
+        </div>
+        <div>
           <div className={s.change}><del>CT-01</del><span aria-hidden>→</span><ins>V-04</ins></div>
           <p>The revised schedule specifies vinyl. The cost plan still allows for carpet tile. See what a reviewer can resolve and what needs a question.</p>
           <Link className={s.link} href="/ai-solutions/document-review">Read the worked example</Link>
-        </aside>
+        </div>
       </section>
       <section className={s.section} aria-labelledby="robotics-partnership">
         <div><p className={s.eyebrow}>Partnerships / Nigeria</p><h2 id="robotics-partnership">AiMOGA Robotics</h2></div>

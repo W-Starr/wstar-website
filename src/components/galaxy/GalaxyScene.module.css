@@ -1,0 +1,59 @@
+.scene {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+}
+.surface {
+  position: relative;
+  aspect-ratio: 23 / 17;
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  mix-blend-mode: screen;
+}
+.surface:active { cursor: grabbing; }
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 1% -2% 11%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgb(37 166 221 / .15), rgb(25 108 164 / .09) 33%, transparent 66%);
+}
+.surface canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.surface canvas { opacity: 0; }
+.surface[data-webgl] canvas { opacity: 1; }
+.surface[data-webgl] .poster { visibility: hidden; }
+.poster {
+  background: center / contain no-repeat url("/images/wstar-spiral.webp");
+  transform: perspective(780px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) rotateZ(var(--roll, 0deg));
+  mask-image: radial-gradient(ellipse at center, black 47%, transparent 76%);
+}
+.controls {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  color: var(--gray-300);
+  font: 500 .77rem var(--font-body);
+  letter-spacing: .025em;
+}
+.scene { padding-bottom: 44px; }
+.controls { position: absolute; right: 0; bottom: 0; }
+.controls div { display: flex; border: 1px solid var(--navy-border); border-radius: 2rem; background: var(--navy-surface); padding: 1px; }
+.controls button {
+  display: grid;
+  place-items: center;
+  color: var(--gray-200);
+  background: transparent;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 500 1.1rem var(--font-body);
+  cursor: pointer;
+}
+.controls button:hover, .controls button:focus-visible { background: var(--navy-card); color: var(--bright-blue); }
+.controls svg { width: 14px; height: 14px; }
