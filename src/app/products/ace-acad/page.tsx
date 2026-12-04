@@ -28,23 +28,7 @@ export default function AceAcadPage() {
                 }
                 description="Ace-Acad is an intelligent learning app that personalizes your reading, quizzes, and study reminders — built for the Nigerian university curriculum. Open the web app or download Ace-Acad for Android."
                 visual={
-                    <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>
-                        <Image src="/images/ace-acad/study-session.png" alt="Ace-Acad study session screen showing MATH 101: Introduction to Limits" width={280} height={498} style={{ objectFit: 'cover', boxShadow: '0 20px 40px rgba(0,0,0,0.4)', borderRadius: 'var(--radius-lg)' }} priority />
-                        <Image
-                            src="/images/ace-acad/ace-acad-badge.png"
-                            alt="Ace-Acad app icon"
-                            width={56}
-                            height={56}
-                            style={{
-                                position: "absolute",
-                                bottom: "-16px",
-                                right: "calc(50% - 140px - 16px)",
-                                borderRadius: "14px",
-                                boxShadow: "0 8px 20px rgba(0,0,0,0.5)",
-                                border: "2px solid var(--deep-navy)",
-                            }}
-                        />
-                    </div>
+                    <Image src="/images/ace-acad/feature.webp" alt="Ace-Acad home and Ask Ace on Android" width={1024} height={500} sizes="(max-width: 900px) 92vw, 42vw" style={{ width:"100%", height:"auto", borderRadius:"var(--radius-lg)" }} priority />
                 }
             >
                 <CTAButton href={productLinks.aceAcadPlay} variant="primary" external>Get it on Google Play</CTAButton>
@@ -121,22 +105,22 @@ export default function AceAcadPage() {
                         />
                     </div>
 
-                    {/* Real Ace-Acad screenshots, sourced from the live Play Store listing */}
+                    {/* Real Ace-Acad screenshots, from the current Android artwork */}
                     <div className={styles.screenshotGrid}>
                         {[
-                            { src: "/images/ace-acad/dashboard-home.png", label: "Home Dashboard" },
-                            { src: "/images/ace-acad/study-library.png", label: "Study Library" },
-                            { src: "/images/ace-acad/study-session.png", label: "Study Session" },
+                            { src: "/images/ace-acad/tutor.webp", label: "Ask Ace tutor" },
+                            { src: "/images/ace-acad/guide.webp", label: "Study guide" },
+                            { src: "/images/ace-acad/mock.webp", label: "Timed mock exam" },
                         ].map(({ src, label }) => (
-                            <div key={label} className={styles.screenshotSlot}>
+                            <a key={label} className={styles.screenshotSlot} href={src} target="_blank" rel="noreferrer" aria-label={`Enlarge ${label} screenshot`}>
                                 <Image
                                     src={src}
                                     alt={`Ace-Acad ${label} screen`}
                                     width={270}
                                     height={480}
-                                    style={{ objectFit: "cover", width: "100%", height: "100%", borderRadius: "inherit" }}
+                                    style={{ objectFit: "contain", width: "100%", height: "100%", borderRadius: "inherit" }}
                                 />
-                            </div>
+                            </a>
                         ))}
                     </div>
                 </div>

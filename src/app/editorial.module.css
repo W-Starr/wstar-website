@@ -96,3 +96,16 @@
   .page .homeHero h1 { font-size: clamp(2.55rem, 8.5vw, 3.5rem); }
   .homeHero figure { max-width: 34rem; margin-inline: auto; }
 }
+
+.productArt {
+  display: grid; place-items: center; height: clamp(13rem,24vw,19rem);
+  margin-bottom: 1.6rem; border-radius: var(--radius-lg);
+  overflow: hidden; background: radial-gradient(ellipse at 47% 40%,#f1f4ea,#cbd7c9);
+}
+.productArt img { width:100%; height:100%; min-height:0; object-fit:contain; padding:1rem; }
+.productArt[href*="ace-opportunity"] { background:linear-gradient(125deg,#1d3157,#15395b); }
+.productArt[href*="ace-opportunity"] img { padding:1.4rem; filter:drop-shadow(0 8px 12px #101c2a65); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .productArt img { transition:transform .3s var(--ease-out); }
+  .productArt:hover img { transform:scale(1.04); }
+}
