@@ -11,7 +11,12 @@ export const metadata: Metadata = {
         "Get in touch with the WSTAR team. We're seeking partners, collaborators, investors, and institutions to build the future of African tech.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ topic?: string | string[] }>;
+}) {
+    const roboticsEnquiry = (await searchParams).topic === "robotics";
     return (
         <>
             {/* ===== Hero ===== */}
@@ -65,12 +70,13 @@ export default function ContactPage() {
             </section>
 
             {/* ===== Contact Form ===== */}
-            <section className="section section--dark">
+            <section className="section section--dark" id="enquiry">
                 <div className="container">
                     <div className="section-header">
-                        <h2>Send Us a Message</h2>
+                        <h2>{roboticsEnquiry ? "Discuss a robotics project" : "Send us a message"}</h2>
+                        {roboticsEnquiry && <p>Tell us your organisation, site or city, the task you want to see and your intended timing.</p>}
                     </div>
-                    <ContactForm />
+                    <ContactForm key={roboticsEnquiry ? "robotics" : "general"} initialCategory={roboticsEnquiry ? "robotics" : ""} showContext={!roboticsEnquiry} />
                 </div>
             </section>
         </>

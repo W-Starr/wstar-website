@@ -49,3 +49,19 @@
   .page .hero { padding-bottom:2.5rem; }
   .gallery { max-width:30rem; }
 }
+
+.extract {
+  background: #eef2ec;
+  border-inline-start: 3px solid var(--accent);
+  padding: 1.1rem 1.35rem;
+  margin-top: 1rem;
+}
+.page .extract .eyebrow { margin-bottom: .5rem; }
+.extract dl { margin: 0; }
+.extract dl > div { display: grid; grid-template-columns: minmax(8rem, .6fr) 1.4fr; gap: .75rem; padding: .6rem 0; }
+.extract dl > div + div { border-top: 1px solid var(--rule); }
+.extract dt { font-weight: 650; }
+.extract dd { margin: 0; color: var(--muted); }
+@media (max-width: 520px) {
+  .extract dl > div { grid-template-columns: 1fr; gap: .1rem; }
+}

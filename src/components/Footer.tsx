@@ -44,6 +44,7 @@ const Footer = () => {
                 <div className={styles.footerCol}>
                     <h4>Company</h4>
                     <Link href="/about" className={styles.footerLink}>About Us</Link>
+                    <Link href="/partnerships/aimoga" className={styles.footerLink}>AiMOGA partnership</Link>
                     <Link href="/investors" className={styles.footerLink}>Investors</Link>
                     <Link href="/publications" className={styles.footerLink}>Newsroom</Link>
                     <Link href="/contact" className={styles.footerLink}>Contact</Link>

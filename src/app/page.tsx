@@ -24,6 +24,12 @@ export default function HomePage() {
           <Link className={s.link} href="/ai-solutions/document-review">Read the worked example</Link>
         </aside>
       </section>
+      <section className={s.section} aria-labelledby="robotics-partnership">
+        <div><p className={s.eyebrow}>Partnerships / Nigeria</p><h2 id="robotics-partnership">AiMOGA Robotics</h2></div>
+        <div><p>As AiMOGA’s business-development partner in Nigeria, WSTAR connects buyers with the robotics team. We can arrange a showroom visit at Carloha in Lagos and help scope a supplier quotation.</p>
+          <Link className={s.link} href="/partnerships/aimoga">Explore the partnership and demonstrations</Link>
+        </div>
+      </section>
       <section className={s.story} id="ecosystem">
         <div>
           <p className={s.eyebrow}>Our products / Education</p>
