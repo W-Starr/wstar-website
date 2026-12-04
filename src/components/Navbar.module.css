@@ -185,6 +185,10 @@
 
 /* Mobile */
 @media (max-width: 1020px) {
+    .navbar.scrolled {
+        backdrop-filter: none;
+    }
+
     .hamburger {
         display: flex;
     }
@@ -199,7 +203,6 @@
         backdrop-filter: blur(16px);
         flex-direction: column;
         align-items: center;
-        justify-content: center;
         justify-content: flex-start;
         overflow-y: auto;
         visibility: hidden;
@@ -225,7 +228,7 @@
         border: none;
         box-shadow: none;
         opacity: 1;
-        visibility: visible;
+        visibility: inherit;
         padding: 8px 0 0;
         min-width: unset;
     }

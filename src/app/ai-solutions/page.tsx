@@ -22,7 +22,7 @@ export default function AiSolutionsPage() {
         <aside className={s.sheet}><p className={s.eyebrow}>Worked example / Project controls</p><h2>A finish revision with a cost consequence.</h2><p>Two meeting rooms change from carpet tile to vinyl. A reviewer traces the change to two cost-plan lines and an unresolved threshold detail.</p><Link href="/ai-solutions/document-review" className={s.link}>Inspect the source comparison</Link></aside>
       </section>
       <section className={s.section} id="gallery">
-        <div><p className={s.eyebrow}>Procurement / Recorded demo</p><h2>When the supplier sends the order back.</h2><p>Compare the items a buyer requested with the supplier response. The buyer can investigate an exception before accepting a change.</p></div>
+        <div><p className={s.eyebrow}>Procurement / Recorded demo</p><h2>From a request for quotation to a draft reply.</h2><p>Follow a sample industrial RFQ through the procurement demo. The workflow checks requested items against inventory, identifies a possible substitute and prepares a reply for review.</p></div>
         <figure><video className={s.video} controls preload="metadata" playsInline aria-label="Recorded procurement workflow demonstration" src="/videos/procurement-agent-demo.mp4" /><figcaption className={s.caption}>WSTAR demonstration using sample data. <a className={s.link} href="/videos/procurement-agent-demo.mp4">Open video</a></figcaption></figure>
       </section>
       <section className={s.section} id="sprint">
