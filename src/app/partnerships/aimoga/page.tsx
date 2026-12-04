@@ -1,3 +1,4 @@
+import MediaExplorer from "@/components/product/MediaExplorer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import s from "../../editorial.module.css";
@@ -23,13 +24,18 @@ export default function AiMogaPartnershipPage() {
             <a className={s.link} href="#visit">Plan a showroom visit</a>
           </div>
         </div>
-        <aside className={s.sheet}>
-          <p className={s.eyebrow}>Lagos / Showroom visit</p>
-          <h2>What we saw in person</h2>
-          <p>WSTAR’s team saw Argos, AiMOGA’s four-legged robot, demonstrated in Lagos. We also shared a look at Mornine, the humanoid designed for interactions such as welcoming visitors.</p>
-          <a className={s.link} href={showroomPost}>See WSTAR’s showroom visit on LinkedIn</a>
-        </aside>
+        <MediaExplorer photography label="Explore the AiMOGA robots" products={[
+          {name:"Mornine",views:[
+            {label:"Portrait",src:"/images/aimoga/mornine-portrait.webp",alt:"Mornine humanoid robot with a blue visor",caption:"Mornine is AiMOGA’s humanoid for visitor-facing interactions. Image courtesy of AiMOGA Robotics."},
+            {label:"Visor detail",src:"/images/aimoga/mornine-portrait.webp",alt:"Close view of Mornine’s face and visor",focus:"51% 21%",caption:"Inspect the visor and head assembly in the supplier’s photograph."},
+            {label:"Showroom",src:"/images/aimoga/mornine-showroom.webp",alt:"Mornine in a supplier showroom demonstration",caption:"A sales-assistant scenario from AiMOGA’s product material."}]},
+          {name:"Argos",views:[
+            {label:"Profile",src:"/images/aimoga/argos-portrait.webp",alt:"AiMOGA Argos quadruped seen from the side",caption:"Argos is AiMOGA’s four-legged robot. Image courtesy of AiMOGA Robotics."},
+            {label:"Leg detail",src:"/images/aimoga/argos-portrait.webp",alt:"Closer view of the Argos articulated legs",focus:"48% 74%",caption:"Inspect the articulated legs beneath the body."},
+            {label:"In motion",src:"/images/aimoga/argos-outdoors.webp",alt:"Supplier photograph of Argos outdoors",caption:"Argos outdoors in AiMOGA’s product material."}]},
+        ]}/>
       </header>
+      <section className={s.section}><div><p className={s.eyebrow}>Lagos / Showroom visit</p><h2>What we saw in person</h2></div><div><p>WSTAR’s team saw Argos demonstrated in Lagos. We also shared a look at Mornine, the humanoid designed for interactions such as welcoming visitors.</p><a className={s.link} href={showroomPost}>See WSTAR’s showroom visit on LinkedIn</a></div></section>
       <section className={s.section} id="visit">
         <div><p className={s.eyebrow}>For prospective buyers</p><h2>Bring a use case to the showroom.</h2></div>
         <div>

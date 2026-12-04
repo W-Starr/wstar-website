@@ -46,15 +46,15 @@ export default function HomePage() {
         </div>
         <figure>
           <div className={s.gallery}>
-            <Image src="/images/ace-acad/study-library.png" width={270} height={480} alt="Ace-Acad course library" sizes="(max-width: 760px) 32vw, 15vw" />
-            <Image src="/images/ace-acad/study-session.png" width={270} height={480} alt="An Ace-Acad study session on limits" sizes="(max-width: 760px) 32vw, 15vw" />
+            <Image src="/images/ace-acad/home.webp" width={270} height={480} alt="Ace-Acad home with the next class and assignment" sizes="(max-width: 760px) 32vw, 15vw" />
+            <Image src="/images/ace-acad/tutor.webp" width={270} height={480} alt="Ask Ace explaining a feedback-control question" sizes="(max-width: 760px) 32vw, 15vw" />
           </div>
-          <figcaption className={s.caption}>Inside Ace-Acad · Study library and course session</figcaption>
+          <figcaption className={s.caption}>Inside Ace-Acad · Home and Ask Ace</figcaption>
         </figure>
       </section>
       <section className={s.spread} aria-label="More WSTAR products">
-        <article><p className={s.eyebrow}>Careers</p><h2>Ace-Opportunity</h2><p>Find scholarships, internships and jobs, then work through your application and practise interview questions.</p><div className={s.actions}><a className={s.link} href={productLinks.aceOpportunity}>Open Ace-Opportunity</a><Link className={s.link} href="/products/ace-opportunity">Product details</Link></div></article>
-        <article><p className={s.eyebrow}>Agriculture / In development</p><h2>PlantIQ</h2><p>Our hardware team is designing and simulating a device that uses soil conditions to guide watering. The project is at the design stage.</p><Link className={s.link} href="/products/plantiq">Explore the design</Link></article>
+        <article><Link className={s.productArt} href="/products/ace-opportunity" aria-label="Explore Ace-Opportunity"><Image src="/images/ace-opportunity/board.webp" alt="Ace-Opportunity search and category filters" width={740} height={624}/></Link><p className={s.eyebrow}>Careers</p><h2>Ace-Opportunity</h2><p>Find scholarships, internships and jobs, then work through your application and practise interview questions.</p><div className={s.actions}><a className={s.link} href={productLinks.aceOpportunity}>Open Ace-Opportunity</a><Link className={s.link} href="/products/ace-opportunity">Product details</Link></div></article>
+        <article><Link className={s.productArt} href="/products/plantiq#models" aria-label="Explore the PlantIQ 3D models"><Image src="/images/plantiq/pot.webp" alt="PlantIQ tapered square planter concept with front display" width={780} height={700}/></Link><p className={s.eyebrow}>Agriculture / In development</p><h2>PlantIQ</h2><p>Our hardware team is designing and simulating a device that uses soil conditions to guide watering. The project is at the design stage.</p><Link className={s.link} href="/products/plantiq">Explore the 3D models</Link></article>
       </section>
       <section className={s.section}><h2>Inside WSTAR</h2><div><p>Ibrahim Abdulwahab founded WSTAR in Zaria. Meet the people behind our products and follow what the team is building.</p><div className={s.actions}><Link className={s.link} href="/about">Meet the team</Link><Link className={s.link} href="/publications">Read the newsroom</Link></div></div></section>
     </div>

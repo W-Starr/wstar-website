@@ -1,3 +1,4 @@
+import MediaExplorer from "@/components/product/MediaExplorer";
 import { productLinks } from "@/lib/siteConfig";
 import HeroSection from "@/components/HeroSection";
 import CTAButton from "@/components/CTAButton";
@@ -26,27 +27,11 @@ export default function AceOpportunityPage() {
                 }
                 description="An AI agent that finds jobs, internships, scholarships, and fellowships that actually fit you — then helps you prepare to win them. Live now, in active beta with real students and job seekers."
                 visual={
-                    <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-                        <div className={styles.previewCard}>
-                            <div className={styles.previewChrome}>
-                                <span className={styles.previewDot} />
-                                <span className={styles.previewDot} />
-                                <span className={styles.previewDot} />
-                                <span className={styles.previewUrl}>aceopp.wstartech.ng</span>
-                            </div>
-                            <div className={styles.previewBody}>
-                                <span className={styles.previewTag}>AI Career Strategist</span>
-                                <h4>
-                                    Find real jobs, internships and scholarships —{" "}
-                                    <span>then win them</span>
-                                </h4>
-                                <p>
-                                    Searches real opportunities, builds a tailored CV, writes a
-                                    fact-checked cover letter, and runs mock interviews.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                    <MediaExplorer label="Inside Ace-Opportunity" products={[{name:"Ace-Opportunity",views:[
+                        {label:"Find",src:"/images/ace-opportunity/board.webp",alt:"A filtered search on the Ace-Opportunity board",caption:"Narrow the board by category or search term. Sample listing."},
+                        {label:"Review",src:"/images/ace-opportunity/detail.webp",alt:"Opportunity details with a link to the original listing",caption:"Open the listing and review the skills attached to the example profile."},
+                        {label:"Prepare",src:"/images/ace-opportunity/readiness.webp",alt:"A readiness review with matching skills and gaps",caption:"Compare an illustrative profile with a role and see which skills to develop."},
+                    ]}]}/>
                 }
             >
                 <CTAButton href={productLinks.aceOpportunity} variant="primary" size="large" external>
@@ -84,7 +69,7 @@ export default function AceOpportunityPage() {
                             <h3>How Ace-Opportunity helps</h3>
                             <p>
                                 Ace-Opportunity replaces the generic feed with an AI agent that
-                                verifies opportunities are real and current, matches them to your
+                                brings listings together, matches them to your
                                 actual skills and course of study, and coaches you through
                                 closing the gap and acing the interview.
                             </p>
@@ -110,20 +95,20 @@ export default function AceOpportunityPage() {
                         <FeatureCard
                             light
                             icon={<Target size={28} />}
-                            title="Verified, Personalized Matching"
+                            title="Personalized Matching"
                             description="Jobs, internships, scholarships, and fellowships ranked to your real skills, course, and academic level."
                         />
                         <FeatureCard
                             light
                             icon={<MessageSquare size={28} />}
                             title="Conversational AI Interview Prep"
-                            description="Role-specific mock interview questions with instant, scored feedback — across every discipline, not just tech."
+                            description="Role-specific mock interview questions to practise answering before a real interview."
                         />
                         <FeatureCard
                             light
                             icon={<FileCheck size={28} />}
                             title="AI Cover Letters & CV Review"
-                            description="Drafted and reviewed strictly from your own verified profile — never invented claims."
+                            description="Use your profile to draft application materials, then check the details before sharing."
                         />
                         <FeatureCard
                             light
