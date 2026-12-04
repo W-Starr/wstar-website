@@ -8,16 +8,17 @@ import styles from "./ContactForm.module.css";
 interface ContactFormProps {
     showContext?: boolean;
     light?: boolean;
+    initialCategory?: string;
     formType?: "contact" | "investor";
 }
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
 
-const ContactForm = ({ showContext = true, light = false, formType = "contact" }: ContactFormProps) => {
+const ContactForm = ({ showContext = true, light = false, initialCategory = "", formType = "contact" }: ContactFormProps) => {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
-        category: "",
+        category: initialCategory,
         message: "",
         website: "", // honeypot — real visitors never see or fill this in
     });
@@ -51,7 +52,7 @@ const ContactForm = ({ showContext = true, light = false, formType = "contact" }
             }
 
             setState("success");
-            setFormData({ name: "", email: "", category: "", message: "", website: "" });
+            setFormData({ name: "", email: "", category: initialCategory, message: "", website: "" });
         } catch (err) {
             setState("error");
             setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -123,7 +124,7 @@ const ContactForm = ({ showContext = true, light = false, formType = "contact" }
                     />
                 </div>
                 <div className={styles.formGroup}>
-                    <label htmlFor="category">I am a...</label>
+                    <label htmlFor="category">Enquiry topic</label>
                     <select
                         id="category"
                         value={formData.category}
@@ -135,6 +136,8 @@ const ContactForm = ({ showContext = true, light = false, formType = "contact" }
                         <option value="" disabled>
                             Select an option
                         </option>
+                        <option value="robotics">AiMOGA robotics demonstration or quotation</option>
+                        <option value="enterprise">Enterprise workflow or procurement pilot</option>
                         <option value="investor">Investor</option>
                         <option value="institution">Institution / NGO</option>
                         <option value="professional">Professional / Collaborator</option>

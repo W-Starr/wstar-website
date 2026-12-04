@@ -33,6 +33,7 @@ export default function TeamMemberCard({ member }: { member: TeamMember }) {
                 <h3>{member.name}</h3>
                 <p className={styles.teamRole}>{member.role}</p>
                 <p>{member.bio}</p>
+                {member.linkedin && <a href={member.linkedin} style={{ textDecoration: "underline" }}>{member.name} on LinkedIn</a>}
             </div>
         </div>
     );

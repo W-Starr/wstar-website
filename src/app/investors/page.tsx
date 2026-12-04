@@ -117,11 +117,9 @@ export default function InvestorsPage() {
                             </div>
                             <h3>Current Status</h3>
                             <p>
-                                Ace-Opportunity is live in open beta with real, unaffiliated
-                                users — our furthest-along venture. WSTAR AI Solutions is running
-                                active sandbox engagements, while Ace-Acad and PlantIQ remain in
-                                pilot/MVP development. All self-funded through team contributions
-                                and strategic resource allocation.
+                                Ace-Acad is available on Android and the web. Ace-Opportunity is
+                                available online. WSTAR AI Solutions offers scoped workflow pilots,
+                                and PlantIQ is in design and simulation.
                             </p>
                             <span className={styles.financeHighlight}>
                                 ₦820K total MVP budget

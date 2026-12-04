@@ -5,9 +5,11 @@ const BASE_URL = "https://wstartech.ng";
 const staticRoutes = [
     { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { path: "/ai-solutions", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/ai-solutions/document-review", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/products/ace-acad", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/products/plantiq", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/products/ace-opportunity", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/partnerships/aimoga", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/investors", priority: 0.6, changeFrequency: "monthly" as const },
     { path: "/events/ace-acad-study-webinar", priority: 0.7, changeFrequency: "weekly" as const },

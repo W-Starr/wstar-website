@@ -1,3 +1,4 @@
+import { contactEmails } from "@/lib/siteConfig";
 import HeroSection from "@/components/HeroSection";
 import ContactForm from "@/components/ContactForm";
 import { MapPin, Mail, Globe } from "lucide-react";
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
         "Get in touch with the WSTAR team. We're seeking partners, collaborators, investors, and institutions to build the future of African tech.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ topic?: string | string[] }>;
+}) {
+    const roboticsEnquiry = (await searchParams).topic === "robotics";
     return (
         <>
             {/* ===== Hero ===== */}
@@ -21,7 +27,7 @@ export default function ContactPage() {
                         Get in Touch with <span>WSTAR.</span>
                     </>
                 }
-                description="We are actively seeking partners, collaborators, investors, and institutions to join us in transforming Africa's challenges into global opportunities. Whether you want to back high-impact ventures or adopt tailored solutions, let's build the future together."
+                description="Contact WSTAR about a workflow pilot, product, media enquiry or partnership. Tell us what you’re working on and who should hear back."
                 compact
             />
 
@@ -36,8 +42,8 @@ export default function ContactPage() {
                             <div className={styles.contactIcon} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <MapPin size={40} color="var(--bright-blue)" />
                             </div>
-                            <h3>Head Office</h3>
-                            <p>Ahmadu Bello University, Zaria, Nigeria</p>
+                            <h3>Location</h3>
+                            <p>Based in Zaria, Nigeria. Remote meetings by appointment.</p>
                         </div>
                         <div className={styles.contactCard}>
                             <div className={styles.contactIcon} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -45,7 +51,7 @@ export default function ContactPage() {
                             </div>
                             <h3>Email</h3>
                             <p>
-                                <a href="mailto:wstar5552@gmail.com">wstar5552@gmail.com</a>
+                                <a href={"mailto:" + contactEmails.general}>{contactEmails.general}</a>
                             </p>
                         </div>
                         <div className={styles.contactCard}>
@@ -64,12 +70,13 @@ export default function ContactPage() {
             </section>
 
             {/* ===== Contact Form ===== */}
-            <section className="section section--dark">
+            <section className="section section--dark" id="enquiry">
                 <div className="container">
                     <div className="section-header">
-                        <h2>Send Us a Message</h2>
+                        <h2>{roboticsEnquiry ? "Discuss a robotics project" : "Send us a message"}</h2>
+                        {roboticsEnquiry && <p>Tell us your organisation, site or city, the task you want to see and your intended timing.</p>}
                     </div>
-                    <ContactForm />
+                    <ContactForm key={roboticsEnquiry ? "robotics" : "general"} initialCategory={roboticsEnquiry ? "robotics" : ""} showContext={!roboticsEnquiry} />
                 </div>
             </section>
         </>

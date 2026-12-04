@@ -1,58 +1,16 @@
 import type { Metadata } from "next";
-import styles from "../legal.module.css";
-import { AlertTriangle } from "lucide-react";
+import Link from "next/link";
+import s from "../../editorial.module.css";
 
-export const metadata: Metadata = {
-    title: "Terms of Service — WSTAR AI Solutions",
-    description:
-        "Terms of Service and Data Processing Addendum governing WSTAR AI Solutions engagements.",
-};
+export const metadata: Metadata = { title: "Pilot engagement information | WSTAR AI Solutions" };
 
-export default function AiSolutionsTermsPage() {
-    return (
-        <main className={`section section--dark ${styles.legalPage}`}>
-            <div className={`container ${styles.contentContainer}`}>
-                <h1>WSTAR AI Solutions — Terms of Service &amp; DPA</h1>
-                <p className={styles.meta}><strong>Status:</strong> Draft — pending final review</p>
-
-                <div className={styles.placeholderBanner}>
-                    <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span>
-                        [PLACEHOLDER — Ibrahim to supply final Terms of Service and Data
-                        Processing Addendum text. This is a structural draft only, not reviewed
-                        legal language, and should not be relied on until replaced.]
-                    </span>
-                </div>
-
-                <h2>1. Engagement Structure</h2>
-                <p>
-                    [PLACEHOLDER] Describe the Value Validation Sprint → full deployment
-                    engagement model, scope of work, and fee structure at a high level.
-                </p>
-
-                <h2>2. Data Processing</h2>
-                <p>
-                    [PLACEHOLDER] Data Processing Addendum terms: what client data is processed,
-                    on whose behalf, sub-processors (if any), and security obligations.
-                </p>
-
-                <h2>3. Intellectual Property</h2>
-                <p>
-                    [PLACEHOLDER] Ownership of client data, deliverables, and any reusable
-                    tooling/IP developed during an engagement.
-                </p>
-
-                <h2>4. Liability &amp; Warranties</h2>
-                <p>
-                    [PLACEHOLDER] Standard limitation of liability and warranty language —
-                    requires legal review before publishing.
-                </p>
-
-                <h2>5. Contact</h2>
-                <p>
-                    Questions about these terms: <a href="mailto:solutions@wstartech.ng">solutions@wstartech.ng</a>.
-                </p>
-            </div>
-        </main>
-    );
+export default function TermsPage() {
+  return <article className={s.page}><div className={s.notice}>
+    <p className={s.eyebrow}>WSTAR AI Solutions / Engagements</p><h1>How a pilot engagement works</h1>
+    <p>Sending an enquiry starts a conversation. WSTAR Technologies Ltd and the client agree the scope and fee in writing before paid work begins.</p>
+    <h2>Scope and acceptance</h2><p>The proposal identifies the workflow, permitted samples, deliverables, review criteria, delivery schedule and payment terms. The client identifies the person responsible for reviewing the results.</p>
+    <h2>Project materials</h2><p>Before sharing records, both parties agree on confidentiality, storage, access and deletion. Ownership and permitted use of project inputs, software and outputs are set out in the engagement agreement.</p>
+    <h2>From pilot to production</h2><p>Public examples use illustrative data. Production integrations, support, service levels and changes to live systems require a separate agreed scope.</p>
+    <div className={s.actions}><Link className={s.link} href="/ai-solutions#intake-form">Discuss a pilot</Link><Link className={s.link} href="/ai-solutions/privacy">Enquiry privacy</Link></div>
+  </div></article>;
 }

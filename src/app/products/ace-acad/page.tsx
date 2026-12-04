@@ -1,8 +1,7 @@
 import HeroSection from "@/components/HeroSection";
 import CTAButton from "@/components/CTAButton";
 import FeatureCard from "@/components/FeatureCard";
-import PricingCard from "@/components/PricingCard";
-import AceAcadWaitlistForm from "./AceAcadWaitlistForm";
+import { productLinks } from "@/lib/siteConfig";
 import AceAcadFAQ from "./AceAcadFAQ";
 import Image from "next/image";
 import { BookOpen, Target, Layers, BarChart } from "lucide-react";
@@ -12,7 +11,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Ace-Acad — Offline-First Study App for Nigerian Students | WSTAR",
     description:
-        "Ace-Acad is an offline-first study app for Nigerian undergraduates — curriculum-aligned quizzes, study guides, and a GPA calculator, built with NDPA-compliant data privacy.",
+        "Ace-Acad is an offline-first study app for Nigerian undergraduates — curriculum-aligned quizzes, study guides, and a GPA calculator, available on Android and the web.",
 };
 
 export default function AceAcadPage() {
@@ -27,7 +26,7 @@ export default function AceAcadPage() {
                         <span>Simplified for Nigerian Students.</span>
                     </>
                 }
-                description="Ace-Acad is an intelligent learning app that personalizes your reading, quizzes, and study reminders — built for the Nigerian university curriculum. Currently live in beta across all departments at ABU Zaria, and expanding fast."
+                description="Ace-Acad is an intelligent learning app that personalizes your reading, quizzes, and study reminders — built for the Nigerian university curriculum. Open the web app or download Ace-Acad for Android."
                 visual={
                     <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>
                         <Image src="/images/ace-acad/study-session.png" alt="Ace-Acad study session screen showing MATH 101: Introduction to Limits" width={280} height={498} style={{ objectFit: 'cover', boxShadow: '0 20px 40px rgba(0,0,0,0.4)', borderRadius: 'var(--radius-lg)' }} priority />
@@ -48,9 +47,8 @@ export default function AceAcadPage() {
                     </div>
                 }
             >
-                <CTAButton href="#early-access" variant="primary" size="large">
-                    Join the Beta Waitlist
-                </CTAButton>
+                <CTAButton href={productLinks.aceAcadPlay} variant="primary" external>Get it on Google Play</CTAButton>
+                <CTAButton href={productLinks.aceAcadWeb} variant="secondary" external>Open the web app</CTAButton>
                 <CTAButton href="/events/ace-acad-study-webinar" variant="secondary">December 12 webinar</CTAButton>
             </HeroSection>
 
@@ -144,66 +142,16 @@ export default function AceAcadPage() {
                 </div>
             </section>
 
-            {/* ===== Pricing ===== */}
-            <section className="section">
-                <div className="container">
-                    <div className="section-header">
-                        <h2>100% Free — With a Premium Tier on the Roadmap.</h2>
-                        <p>
-                            The Ace-Acad MVP is completely free during beta. Here&apos;s what&apos;s coming next.
-                        </p>
-                    </div>
-                    <div className={styles.pricingContainer}>
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px" }}>
-                            <PricingCard
-                                plan="Free"
-                                price="₦0"
-                                description="Everything in the current beta, at no cost."
-                                features={[
-                                    "Basic e-library access",
-                                    "Standard quizzes",
-                                    "GPA calculator",
-                                ]}
-                                ctaText="Get Started Free"
-                                ctaHref="#early-access"
-                            />
-                            <PricingCard
-                                plan="Premium"
-                                price="Pricing to be announced"
-                                description="Unlock your full academic potential — coming soon."
-                                features={[
-                                    "AI-powered quiz generation",
-                                    "Personalized study recommendations",
-                                    "Detailed performance analytics",
-                                    "Premium offline study packs",
-                                    "Priority support",
-                                ]}
-                                ctaText="Get notified when Premium launches"
-                                ctaHref="#early-access"
-                                highlighted
-                                badge="Coming Soon"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ===== Early Access ===== */}
             <section className="section section--dark" id="early-access">
                 <div className="container">
                     <div className={styles.earlyAccess}>
-                        <h2>Are you an ABU Zaria Student? You&#39;re First in Line.</h2>
-                        <p>
-                            We are currently live in beta for undergraduates across all
-                            departments at Ahmadu Bello University. Secure your early access
-                            today.
-                        </p>
-                        <AceAcadWaitlistForm />
-                        <div style={{ marginTop: "2rem", textAlign: "center" }}>
-                            <a href="/products/ace-acad/privacy" style={{ color: "var(--color-primary-light)", textDecoration: "underline", fontSize: "0.9rem" }}>
-                                Read our Privacy Policy
-                            </a>
+                        <h2>Start a study session</h2>
+                        <p>Choose Android or open Ace-Acad in your browser.</p>
+                        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1rem" }}>
+                <CTAButton href={productLinks.aceAcadPlay} variant="primary" external>Get it on Google Play</CTAButton>
+                <CTAButton href={productLinks.aceAcadWeb} variant="secondary" external>Open the web app</CTAButton>
                         </div>
+                        <a href="/products/ace-acad/privacy">Read the Ace-Acad privacy policy</a>
                     </div>
                 </div>
             </section>

@@ -1,3 +1,4 @@
+import { productLinks } from "@/lib/siteConfig";
 import HeroSection from "@/components/HeroSection";
 import CTAButton from "@/components/CTAButton";
 import FeatureCard from "@/components/FeatureCard";
@@ -31,7 +32,7 @@ export default function AceOpportunityPage() {
                                 <span className={styles.previewDot} />
                                 <span className={styles.previewDot} />
                                 <span className={styles.previewDot} />
-                                <span className={styles.previewUrl}>ace-opportunity.onrender.com</span>
+                                <span className={styles.previewUrl}>aceopp.wstartech.ng</span>
                             </div>
                             <div className={styles.previewBody}>
                                 <span className={styles.previewTag}>AI Career Strategist</span>
@@ -48,8 +49,8 @@ export default function AceOpportunityPage() {
                     </div>
                 }
             >
-                <CTAButton href="https://ace-opportunity.onrender.com" variant="primary" size="large" external>
-                    Join the Beta
+                <CTAButton href={productLinks.aceOpportunity} variant="primary" size="large" external>
+                    Open Ace-Opportunity
                 </CTAButton>
                 <CTAButton href="#features" variant="secondary" size="large">
                     See How It Works
@@ -146,10 +147,10 @@ export default function AceOpportunityPage() {
                         <p>
                             Ace-Opportunity is live today, and we&apos;re iterating fast based
                             on feedback from real students and job seekers using it right now.
-                            Join the beta and help shape what we build next. Free during beta.
+                            Open the web app to explore current opportunities.
                         </p>
-                        <CTAButton href="https://ace-opportunity.onrender.com" variant="primary" size="large" external>
-                            Join the Beta
+                        <CTAButton href={productLinks.aceOpportunity} variant="primary" size="large" external>
+                            Open Ace-Opportunity
                         </CTAButton>
                     </div>
                 </div>

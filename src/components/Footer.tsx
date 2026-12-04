@@ -15,8 +15,8 @@ const Footer = () => {
 
     const legalLinks = isAiSolutions
         ? [
-              { href: "/ai-solutions/privacy", label: "Data & Privacy Policy" },
-              { href: "/ai-solutions/terms", label: "Terms of Service" },
+              { href: "/ai-solutions/privacy", label: "Enquiry privacy" },
+              { href: "/ai-solutions/terms", label: "Pilot engagements" },
           ]
         : [
               { href: "/products/ace-acad/terms", label: "Terms of Service" },
@@ -37,25 +37,24 @@ const Footer = () => {
                 <div className={styles.footerBrand}>
                     <Image src="/images/wstar-logo-light.png" alt="WSTAR Logo" width={110} height={32} style={{ objectFit: 'contain' }} className={styles.footerLogo} />
                     <p>
-                        WSTAR Technologies is an Applied AI company engineering domain-specific
-                        intelligence systems, deterministic enterprise agents, and connected hardware
-                        across Africa and global frontiers.
+                        WSTAR Technologies builds document review tools for businesses, study and career software for students, and connected hardware in Zaria, Nigeria.
                     </p>
                 </div>
 
                 <div className={styles.footerCol}>
                     <h4>Company</h4>
                     <Link href="/about" className={styles.footerLink}>About Us</Link>
+                    <Link href="/partnerships/aimoga" className={styles.footerLink}>AiMOGA partnership</Link>
                     <Link href="/investors" className={styles.footerLink}>Investors</Link>
-                    <Link href="/publications" className={styles.footerLink}>Publications</Link>
+                    <Link href="/publications" className={styles.footerLink}>Newsroom</Link>
                     <Link href="/contact" className={styles.footerLink}>Contact</Link>
                 </div>
 
                 <div className={styles.footerCol}>
                     <h4>Enterprise AI</h4>
                     <Link href="/ai-solutions" className={styles.footerLink}>WSTAR AI Solutions</Link>
-                    <Link href="/ai-solutions#intake-form" className={styles.footerLink}>Request Sandbox</Link>
-                    <Link href="/ai-solutions#sprint" className={styles.footerLink}>Validation Sprint</Link>
+                    <Link href="/ai-solutions#intake-form" className={styles.footerLink}>Discuss a pilot</Link>
+                    <Link href="/ai-solutions#sprint" className={styles.footerLink}>How pilots work</Link>
                 </div>
 
                 <div className={styles.footerCol}>
@@ -79,7 +78,7 @@ const Footer = () => {
                     <a href={`mailto:${contactEmail}`} className={styles.footerLink}>
                         {contactEmail}
                     </a>
-                    <span className={styles.footerLink}>ABU Zaria, Nigeria</span>
+                    <span className={styles.footerLink}>Based in Zaria, Nigeria</span>
                 </div>
             </div>
 
