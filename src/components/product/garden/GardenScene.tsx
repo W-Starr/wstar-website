@@ -13,7 +13,14 @@ export default function GardenScene({mode,species,zone,choose,reading,daylight,w
   const drag=useRef<{id:number;x:number;y:number;angle:number;pan:{x:number;y:number}}|null>(null);
   const view=views[mode][angle],spot=view.zones[zone]??view.zones[0];
   const center=focus==="device"?view.hub:focus==="drip"?spot.outlet:focus==="plant"?[spot.root[0],spot.root[1]-.065]:[.5,.50];
-  const magnitude=zoom*(focus==="device"?(mode==="pot"?2.2:3.4):focus==="plant"?(mode==="pot"?1.45:2.5):focus==="drip"?(mode==="pot"?2.9:5.1):1);
+  const baseZoom = focus === "device" ? (mode === "pot" ? 1.9 : 3.1)
+    : focus === "plant" ? (mode === "pot" ? 1.45 : 2.45)
+    : focus === "drip" ? (mode === "pot" ? 2.65 : 4.0) : 1;
+  const maxZoom = Math.min(2.2, (mode === "pot" ? 3.8 : 4.8) / baseZoom);
+  const magnitude = baseZoom * zoom;
+  // Give the browser the displayed image width, including camera magnification.
+  const plateSizes = `(max-width: 820px) ${Math.ceil(91 * magnitude)}vw, (max-width: 1311px) ${Math.ceil(64 * magnitude)}vw, ${Math.ceil(840 * magnitude)}px`;
+  const plate = media + mode + angle;
   const limit=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
   const look=(next:Focus)=>{setFocus(next);setPan({x:0,y:0});setZoom(1);};
   const changeAngle=(n:number)=>setAngle(a=>limit(a+n,0,6));
@@ -25,14 +32,19 @@ export default function GardenScene({mode,species,zone,choose,reading,daylight,w
         onLostPointerCapture={()=>{drag.current=null;}}
         onPointerMove={e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const rect=e.currentTarget.getBoundingClientRect(),dx=(e.clientX-d.x)/rect.width,dy=(e.clientY-d.y)/rect.height;
           if(magnitude<1.5)setAngle(limit(d.angle+Math.round(dx*10),0,6));else setPan({x:limit(d.pan.x+dx,-.65,.65),y:limit(d.pan.y+dy,-.65,.65)});}}>
-        <div className={s.world} style={{transform:`translate(${(0.5+pan.x-center[0]*magnitude)*100}%,${(0.5+pan.y-center[1]*magnitude)*100}%) scale(${magnitude})`}}>
-          {/* Raster illustration plates and foliage are the only public scene assets. */}
-          <img className={s.plate} draggable={false} src={media+mode+angle+".webp"} alt=""/>
+        <div className={s.world} style={{
+          width: magnitude * 100 + "%", height: magnitude * 100 + "%",
+          left: (0.5 + pan.x - center[0] * magnitude) * 100 + "%",
+          top: (0.5 + pan.y - center[1] * magnitude) * 100 + "%",
+        }}>
+          <img className={s.plate} draggable={false} alt="" src={plate + ".webp"}
+            srcSet={`${plate}.webp 1440w, ${plate}-detail.webp ${mode === "balcony" ? 3840 : 3200}w`}
+            sizes={plateSizes}/>
           {view.zones.map((slot,i)=>{
             const width=1.7/view.scale*100;
             return <div key={i} className={s.plantLayer}>
               <img draggable={false} alt="" className={s.foliage} src={media+species[i]+".webp"} style={{width:width+"%",left:slot.root[0]*100+"%",top:slot.root[1]*100+"%",transform:`translate(-${views.leafAnchor[0]*100}%,-${views.leafAnchor[1]*100}%)`}}/>
-              {reading.active[i] && <span className={s.drip} style={{left:slot.outlet[0]*100+"%",top:slot.outlet[1]*100+"%",height:(slot.soil[1]-slot.outlet[1])*100+"%"}}><i/><i/><i/></span>}
+              {reading.active[i] && <span className={s.drip} style={{left:slot.outlet[0]*100+"%",top:slot.outlet[1]*100+"%",height:(slot.soil[1]-slot.outlet[1])*100+"%",fontSize:Math.max(2,2*magnitude)+"px"}}><i/><i/><i/></span>}
             </div>;
           })}
         </div>
@@ -42,7 +54,7 @@ export default function GardenScene({mode,species,zone,choose,reading,daylight,w
         <button aria-label="Turn left" disabled={angle===0} onClick={()=>changeAngle(-1)}>↶</button>
         <button aria-label="Turn right" disabled={angle===6} onClick={()=>changeAngle(1)}>↷</button>
         <button aria-label="Zoom out" disabled={zoom<=.8} onClick={()=>setZoom(z=>limit(z-.25,.8,2.2))}>−</button>
-        <button aria-label="Zoom in" disabled={zoom>=2.2} onClick={()=>setZoom(z=>limit(z+.25,.8,2.2))}>+</button>
+        <button aria-label="Zoom in" disabled={zoom>=maxZoom} onClick={()=>setZoom(z=>limit(z+.25,.8,maxZoom))}>+</button>
         <button onClick={()=>{look("wide");setAngle(4);}}>Reset view</button>
       </div>
     </div>
