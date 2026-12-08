@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [{ source: "/nexus", destination: "/nexus/index.html" }];
+  },
   async redirects() {
     return [
       {
