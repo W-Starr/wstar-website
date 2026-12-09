@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to main content</a>
 <header class="top">
   <a class="brand" href="https://aceopp.wstartech.ng/"><img src="/nexus/logo.png" width="527" height="64" alt="Ace-Opportunity"></a>
-  <nav aria-label="Event sections"><a href="#journey">The journey</a><a href="#speakers">Speakers</a></nav>
+  <nav aria-label="Event sections"><a href="#journey">The journey</a><a href="#how">How it works</a><a href="#speakers">Speakers</a></nav>
   <a class="button primary small post" href="https://aceopp.wstartech.ng/">Explore the app</a>
   <a class="button primary small register pre" href="/nexus/register.html">Register free</a>
 </header>
@@ -55,7 +55,16 @@
     <button type="button" id="reset">Reset view</button>
     <button type="button" id="zoom-in">Zoom in</button>
     <button type="button" id="follow">Follow the comet</button>
+    <button type="button" id="explain-open" aria-expanded="false" aria-controls="explain">How does this work?</button>
   </div>
+  <section class="explain" id="explain" aria-labelledby="explain-title" hidden>
+    <h2 id="explain-title" class="pre">This sky is a clock</h2><h2 class="post">This sky was a clock</h2>
+    <p class="pre">A comet set off from the edge of the galaxy when registration opened on 9 December at 2:00 p.m. WAT. It reaches The Opportunity Nexus the moment the webinar starts, on 19 December at 2:00 p.m. WAT, and the Nexus lights up for the day.</p>
+    <p class="post">A comet set off from the edge of the galaxy on 9 December and landed at The Opportunity Nexus when the webinar started on 19 December at 2:00 p.m. WAT. The Nexus stayed lit for the day, then burst into smaller stars.</p>
+    <p class="pre">Its position comes from the real time, so it is in the same place for everyone and can’t be rushed. Zoomed out it barely seems to move. Tap “Follow the comet” to ride beside it and see how fast it is really going.</p>
+    <p class="note">Speed is drawn to galaxy scale: about 40,000 light-years in ten days.</p>
+    <button type="button" id="explain-close">Close</button>
+  </section>
   <div class="clock">
     <p class="clock-label" id="clock-label">Countdown to the webinar</p>
     <div class="digits" id="digits" role="timer" aria-live="off">
@@ -85,6 +94,21 @@
 </section>
 
 <div class="solid" id="after">
+<section id="how" class="block how">
+  <p class="kicker">How it works</p>
+  <h2>The sky is a clock</h2>
+  <p class="lede pre">Everything in the sky above is tied to the real time of the webinar. The journey is not on a loop, and nobody sees a different one from anyone else.</p>
+  <p class="lede post">The sky above was tied to the real time of the webinar. The journey was never on a loop, and nobody saw a different one from anyone else.</p>
+  <ol class="steps">
+    <li><time>9 Dec · 2:00 p.m. WAT</time><h3>The comet sets off</h3><p>Registration opens and a comet leaves the edge of the galaxy, aimed at The Opportunity Nexus.</p></li>
+    <li><time>9 to 19 Dec</time><h3>Ten days in flight</h3><p>Its place along the way is worked out from the clock, so it is exactly as far along as the date says, on every visit.</p></li>
+    <li><time>19 Dec · 2:00 p.m. WAT</time><h3>It lands</h3><p>The webinar starts, the comet reaches the Nexus and the star lights up.</p></li>
+    <li><time>19 Dec · until midnight WAT</time><h3>Then it scatters</h3><p>The Nexus stays lit all day. After that it bursts into smaller stars, and this page becomes a record of the event.</p></li>
+  </ol>
+  <p class="closeup">Up close the comet is racing: at galaxy scale it covers about 40,000 light-years in those ten days.
+    <button type="button" id="see-close" class="button ghost small">See it up close</button></p>
+</section>
+
 <!-- After the event: put the recording and highlights inside this section and delete the word "hidden". -->
 <section id="highlights" class="block post" hidden></section>
 

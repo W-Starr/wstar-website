@@ -12,6 +12,10 @@
     $('digits').hidden = started;
     /* Once the day is over the page becomes the record of the event. */
     document.documentElement.classList.toggle('past', after);
+    /* The timeline marks where the journey is right now. */
+    var at = { waiting: 0, travelling: 1, arrived: 2, after: 3 }[j.state];
+    document.querySelectorAll('.steps li').forEach(function (li, n) { li.classList.toggle('now', n === at); });
+    $('see-close').hidden = started;
     if (after) document.title = 'The Opportunity Nexus | 19 December 2026';
     $('clock-label').textContent = after ? 'The webinar was on 19 December 2026' : started ? 'The webinar has started' : 'Countdown to the webinar';
     var status = after ? 'The Nexus lit up on 19 December and scattered into new stars.'
@@ -64,6 +68,16 @@
   $('zoom-out').addEventListener('click', function () { galaxy.zoom(1 / 1.3); });
   $('reset').addEventListener('click', function () { galaxy.reset(); });
   $('follow').addEventListener('click', function () { galaxy.follow(!galaxy.view().following); });
+  var card = $('explain'), openCard = $('explain-open'), showCard = function (on) {
+    card.hidden = !on; openCard.setAttribute('aria-expanded', String(on));
+    if (on) card.scrollIntoView({ block: 'nearest' }); else openCard.focus();
+  };
+  openCard.addEventListener('click', function () { showCard(card.hidden); });
+  $('explain-close').addEventListener('click', function () { showCard(false); });
+  $('see-close').addEventListener('click', function () {
+    stage.scrollIntoView({ behavior: 'instant', block: 'center' });
+    galaxy.follow(true);
+  });
   /* Scrolling away from the galaxy ends the close-up, so the story camera takes over. */
   window.addEventListener('scroll', function () {
     var r = stage.getBoundingClientRect();
