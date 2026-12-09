@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WSTAR Technologies//Opportunity Nexus//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:opportunity-nexus-20261219@wstartech.ng
+DTSTAMP:20261208T130000Z
+DTSTART:20261219T130000Z
+SUMMARY:The Opportunity Nexus 2026
+LOCATION:Online
+DESCRIPTION:2 p.m. WAT. Register at https://wstartech.ng/nexus\n
+ Joining instructions will be emailed separately to registrants.
+URL:https://wstartech.ng/nexus
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:The Opportunity Nexus is tomorrow.
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:The Opportunity Nexus starts in 15 minutes.
+END:VALARM
+END:VEVENT
+END:VCALENDAR

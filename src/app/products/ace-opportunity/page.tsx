@@ -37,6 +37,9 @@ export default function AceOpportunityPage() {
                 <CTAButton href={productLinks.aceOpportunity} variant="primary" size="large" external>
                     Open Ace-Opportunity
                 </CTAButton>
+                <CTAButton href="/nexus" variant="secondary" size="large">
+                    The Opportunity Nexus webinar
+                </CTAButton>
                 <CTAButton href="#features" variant="secondary" size="large">
                     See How It Works
                 </CTAButton>
