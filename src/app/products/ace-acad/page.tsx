@@ -126,6 +126,29 @@ export default function AceAcadPage() {
                 </div>
             </section>
 
+            <section className="section" id="student-voices" aria-labelledby="voices-title">
+                <div className="container">
+                    <div className="section-header">
+                        <h2 id="voices-title">What students took away from the webinar</h2>
+                        <p>How ABU’s Best Students Study · 12 December 2026</p>
+                    </div>
+                    <div style={{ display: "grid", gap: "1.25rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 21rem), 1fr))" }}>
+                        {[
+                            { quote: "“Their stories taught me a valuable lesson: I should not copy other people's ways of learning and living, but instead discover what works best for me.”", name: "Hayatuddeen Muhammad Waziri", department: "Computer Engineering" },
+                            { quote: "“I learnt a lot is all I can say and I'm very grateful that I attended the webinar.”", name: "Shifa Luqman Salati", department: "Medicine and Surgery" },
+                        ].map(({ quote, name, department }) => (
+                            <figure key={name} style={{ display: "flex", flexDirection: "column", margin: 0, padding: "clamp(1.25rem, 3vw, 2rem)", background: "#f2f8f7", color: "#123448", borderRadius: "1.25rem", borderTop: "4px solid #087a70" }}>
+                                <blockquote style={{ margin: "0 0 1.5rem", fontSize: "clamp(1.1rem, 2vw, 1.35rem)", lineHeight: 1.55 }}>{quote}</blockquote>
+                                <figcaption style={{ marginTop: "auto" }}><strong>{name}</strong><br />{department}</figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                    <div style={{ marginTop: "2rem", textAlign: "center" }}>
+                        <CTAButton href="https://www.youtube.com/live/5lyAQPc-qIc" variant="secondary" external>Watch the webinar replay</CTAButton>
+                    </div>
+                </div>
+            </section>
+
             <section className="section section--dark" id="early-access">
                 <div className="container">
                     <div className={styles.earlyAccess}>
